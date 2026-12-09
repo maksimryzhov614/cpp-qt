@@ -1,0 +1,11 @@
+.DS_Store
+build/
+cmake-build-*/
+.cache/
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+*.o
+*.log
+.env
+.env.*
