@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <QLineEdit>
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -14,6 +15,8 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+
+    static void CheckValidity(QLineEdit* elem);
 
 private:
     QString GetFormatType1(int day, int month, int year);
