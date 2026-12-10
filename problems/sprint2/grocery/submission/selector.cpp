@@ -50,7 +50,15 @@ Selector::~Selector()
 
 void Selector::on_btn_cart_clicked()
 {
-    // Напишите этот метод.
+    const std::vector<CartItem> cart_items = GetCartItems();
+
+    if (cart_items.empty()) {
+        AddItemsNotification dialog{this};
+        dialog.exec();
+    } else {
+        CartWindow dialog{cart_items, this};
+        dialog.exec();
+    }
 }
 
 std::vector<CartItem> Selector::GetCartItems() const {
