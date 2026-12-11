@@ -14,7 +14,198 @@
    <string>Календари и гороскопы</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout"/>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_year">
+      <item>
+       <widget class="QLabel" name="lbl_year">
+        <property name="text">
+         <string>Год:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="le_year"/>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_groups">
+      <item>
+       <widget class="QGroupBox" name="gb_calendar">
+        <property name="title">
+         <string>Календарь</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_calendar">
+         <item>
+          <widget class="QRadioButton" name="rb_eastern">
+           <property name="text">
+            <string>Восточный</string>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="rb_tibetan">
+           <property name="text">
+            <string>Тибетский</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="rb_zoroastrian">
+           <property name="text">
+            <string>Зороастрийский</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="gb_horoscope">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="title">
+         <string>Гороскоп</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_horoscope">
+         <item>
+          <widget class="QRadioButton" name="rb_zodiac">
+           <property name="text">
+            <string>Зодиакальный</string>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="rb_druid">
+           <property name="text">
+            <string>Друидов</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_date">
+      <item>
+       <widget class="QCheckBox" name="cb_is_date">
+        <property name="text">
+         <string>Ввод даты</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="sb_day">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>31</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="cb_month">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <item>
+         <property name="text">
+          <string>Январь</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Февраль</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Март</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Апрель</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Май</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Июнь</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Июль</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Август</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Сентябрь</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Октябрь</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Ноябрь</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Декабрь</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QLabel" name="lbl_calendar"/>
+    </item>
+    <item>
+     <widget class="QLabel" name="lbl_horoscope"/>
+    </item>
+    <item>
+     <spacer name="verticalSpacer">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+   </layout>
   </widget>
  </widget>
  <resources/>

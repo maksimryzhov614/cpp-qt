@@ -27,6 +27,20 @@ public:
     ~MainWindow();
 
 private slots:
+    void on_rb_eastern_toggled(bool checked);
+    void on_rb_tibetan_toggled(bool checked);
+    void on_rb_zoroastrian_toggled(bool checked);
+    void on_rb_zodiac_toggled(bool checked);
+    void on_rb_druid_toggled(bool checked);
+    void on_cb_is_date_toggled(bool checked);
+    void on_le_year_textChanged(const QString &arg1);
+    void on_sb_day_valueChanged(int arg1);
+    void on_cb_month_currentIndexChanged(int index);
+
+private:
+    void UpdateInfo();
+    QString GetCalendarText() const;
+    QString GetHoroscopeText() const;
 
 private:
     Ui::MainWindow *ui;
