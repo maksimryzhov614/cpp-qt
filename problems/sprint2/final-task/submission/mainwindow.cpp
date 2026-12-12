@@ -24,7 +24,12 @@ QString NormalizeNumber(const QString& text) {
     }
     if (text.startsWith('-')) {
         // Рекурсивный вызов.
-        return "-" + NormalizeNumber(text.mid(1));
+        const QString rest = NormalizeNumber(text.mid(1));
+        // "-", "-0" и "-000" показываем как "0": отрицательного нуля не бывает.
+        if (rest == "0") {
+            return "0";
+        }
+        return "-" + rest;
     }
     if (text.startsWith('0') && !text.startsWith("0.")) {
         return NormalizeNumber(RemoveTrailingZeroes(text));
@@ -74,6 +79,10 @@ void MainWindow::SetText(const QString& text) {
 }
 
 void MainWindow::AddText(const QString& suffix) {
+    // Начался ввод нового числа без выбранной операции: старая формула уже не нужна.
+    if (current_operation_ == Operation::NO_OPERATION) {
+        ui->l_formula->setText("");
+    }
     SetText(input_number_ + suffix);
 }
 
@@ -85,6 +94,10 @@ void MainWindow::on_btn_point_clicked() {
 }
 
 void MainWindow::on_btn_sign_clicked() {
+    // Строка ввода пуста после «=», MR или выбора операции: менять знак нечему.
+    if (input_number_.isEmpty()) {
+        return;
+    }
     if (input_number_.startsWith("-")) {
         SetText(input_number_.mid(1));
     } else {
@@ -103,11 +116,12 @@ void MainWindow::on_btn_backspace_clicked() {
 void MainWindow::SetOperation(Operation op) {
     if (current_operation_ == Operation::NO_OPERATION) {
         calculator_.Set(active_number_);
+        // Пустая строка без SetText: следующая кнопка ввода начнёт новое число.
+        // Если операция уже выбрана, набранное число остаётся, меняется только знак операции.
+        input_number_ = "";
     }
     current_operation_ = op;
     ui->l_formula->setText(QString("%1 %2").arg(calculator_.GetNumber()).arg(OpToString(op)));
-    // Пустая строка без SetText: следующая кнопка ввода начнёт новое число.
-    input_number_ = "";
 }
 
 void MainWindow::on_btn_add_clicked() {
@@ -175,6 +189,10 @@ void MainWindow::on_btn_mc_clicked() {
 void MainWindow::on_btn_mr_clicked() {
     if (!has_memory_) {
         return;
+    }
+    // Число из памяти станет первым числом новой формулы.
+    if (current_operation_ == Operation::NO_OPERATION) {
+        ui->l_formula->setText("");
     }
     active_number_ = memory_value_;
     ui->l_result->setText(QString::number(active_number_));

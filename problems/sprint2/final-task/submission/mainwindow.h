@@ -60,6 +60,6 @@ private:
     Operation current_operation_ = Operation::NO_OPERATION;
 
     // Память реализована в окне, а не через методы калькулятора.
-    double memory_value_ = 0;
+    Number memory_value_ = 0;
     bool has_memory_ = false;
 };
