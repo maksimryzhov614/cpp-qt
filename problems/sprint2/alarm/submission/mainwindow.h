@@ -24,9 +24,17 @@ public:
     }
 
 private slots:
-    // Тут объявите слоты.
+    void OnTimer();
+    void on_pb_start_stop_clicked();
+    void on_action_load_file_triggered();
+
+private:
+    void ProcessAlarm();
 
 private:
     Ui::MainWindow *ui;
     QDateTime alarm_moment_;
+    prac::QTimer timer_{this};
+    prac::QMediaPlayer player_{this};
+    QAudioOutput audio_output_{this};
 };
